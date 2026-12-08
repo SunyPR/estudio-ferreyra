@@ -1,0 +1,70 @@
+---
+import Icon from "../Icon.astro";
+import { PARTNERS } from "../../data/site";
+
+const people = [
+  { ...PARTNERS.marina, ratio: "aspect-[4/5]" },
+  { ...PARTNERS.diego, ratio: "aspect-[3/4]" },
+];
+---
+
+<section id="estudio" class="section">
+  <div class="wrap grid gap-10 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] md:gap-x-12 md:gap-y-10">
+    <div class="order-1 md:order-2" data-reveal>
+      <h2 class="text-3xl md:text-4xl">El estudio</h2>
+      <p class="mt-5 max-w-[65ch] text-base leading-relaxed md:text-lg">
+        {PARTNERS.marina.name} y {PARTNERS.diego.name} dirigen el estudio desde hace {PARTNERS.years} años, con un equipo de {PARTNERS.teamExtra} personas más.
+      </p>
+      <p class="mt-4 max-w-[65ch] text-base leading-relaxed md:text-lg">
+        Los dos están matriculados en el Consejo Profesional. Si te recomendaron el estudio y querés ver un respaldo, esa matrícula es lo que se ve. La oficina comercial está en el centro de Córdoba.
+      </p>
+    </div>
+
+    <div class="order-3 grid gap-4 md:order-1 md:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] md:items-end" data-reveal data-stagger="1">
+      {
+        people.map((person, index) => (
+          <figure class={index === 1 ? "md:-mt-8" : undefined}>
+            <div class="overflow-hidden rounded-card">
+              <img
+                src={person.image}
+                alt={person.alt}
+                width={person.width}
+                height={person.height}
+                class:list={[person.ratio, "w-full object-cover"]}
+                loading="lazy"
+              />
+            </div>
+            <figcaption class="mt-3">
+              <h3 class="text-xl md:text-2xl">{person.name}</h3>
+              <p class="text-sm text-ink-700">{person.role}</p>
+            </figcaption>
+          </figure>
+        ))
+      }
+    </div>
+
+    <div class="order-2 rounded-card bg-navy-900 p-6 text-mist-200 shadow-paper md:order-3 md:col-span-2 md:p-8" data-reveal data-stagger="2">
+      <div class="flex items-center gap-3">
+        <Icon name="seal" class="h-6 w-6 shrink-0 text-cyan-400" />
+        <p class="text-sm text-mist-200">{PARTNERS.council}</p>
+      </div>
+      <div class="mt-6 grid gap-6 md:grid-cols-2">
+        <div>
+          <p>{PARTNERS.marina.name}</p>
+          <p class="mt-1 font-display text-4xl font-semibold text-mist-50">
+            <span class="mr-2 text-base font-medium text-mist-200">Mat.</span>{PARTNERS.marina.matricula}
+          </p>
+        </div>
+        <div>
+          <p>{PARTNERS.diego.name}</p>
+          <p class="mt-1 font-display text-4xl font-semibold text-mist-50">
+            <span class="mr-2 text-base font-medium text-mist-200">Mat.</span>{PARTNERS.diego.matricula}
+          </p>
+        </div>
+      </div>
+      <p class="mt-6 text-sm text-mist-200">
+        {PARTNERS.teamExtra} personas más en el equipo · {PARTNERS.years} años de trabajo
+      </p>
+    </div>
+  </div>
+</section>

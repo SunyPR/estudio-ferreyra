@@ -1,0 +1,53 @@
+---
+import { IMAGES } from "../../data/site";
+
+const paths = [
+  {
+    title: "Presencial",
+    text: "Te recibimos en nuestra oficina del centro de Córdoba.",
+    image: IMAGES.oficina,
+    border: "border-azure-600",
+  },
+  {
+    title: "Online",
+    text: "Reunión por videollamada, estés donde estés en el país.",
+    image: IMAGES.videollamada,
+    border: "border-cyan-400",
+  },
+];
+---
+
+<section id="modalidad" class="section bg-paper-100">
+  <div class="wrap">
+    <div data-reveal>
+      <h2 class="text-3xl md:text-4xl">Presencial y online</h2>
+      <p class="mt-4 max-w-[65ch] text-base leading-relaxed md:text-lg">
+        Podés venir a la oficina o reunirte por videollamada. Atendemos en todo el país: no hace falta viajar a Córdoba.
+      </p>
+    </div>
+    <div class="mt-10 grid gap-4 md:grid-cols-2">
+      {
+        paths.map((path, index) => (
+          <article
+            class:list={["card-hover overflow-hidden rounded-card border-2 bg-paper-50", path.border]}
+            data-reveal
+            data-stagger={String(index)}
+          >
+            <img
+              src={path.image.src}
+              alt={path.image.alt}
+              width={path.image.width}
+              height={path.image.height}
+              class="aspect-[4/3] w-full object-cover"
+              loading="lazy"
+            />
+            <div class="p-6">
+              <h3 class="text-xl md:text-2xl">{path.title}</h3>
+              <p class="mt-2 text-base leading-relaxed md:text-lg">{path.text}</p>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>

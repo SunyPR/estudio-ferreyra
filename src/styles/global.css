@@ -1,0 +1,315 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Outfit", sans-serif;
+  --font-sans: "Plus Jakarta Sans", sans-serif;
+
+  --color-navy-950: hsl(224 45% 9%);
+  --color-navy-900: hsl(222 42% 14%);
+  --color-navy-800: hsl(220 36% 20%);
+  --color-navy-700: hsl(217 32% 28%);
+
+  --color-azure-600: hsl(215 70% 40%);
+  --color-azure-500: hsl(213 74% 50%);
+
+  --color-cyan-400: hsl(186 80% 50%);
+  --color-cyan-300: hsl(184 85% 62%);
+  --color-cyan-700: hsl(189 72% 26%);
+
+  --color-paper-50: hsl(33 38% 97%);
+  --color-paper-100: hsl(30 30% 93%);
+  --color-paper-200: hsl(28 22% 87%);
+
+  --color-ink-900: hsl(217 26% 16%);
+  --color-ink-700: hsl(217 18% 32%);
+  --color-ink-500: hsl(217 12% 48%);
+
+  --color-mist-50: hsl(210 30% 95%);
+  --color-mist-200: hsl(212 20% 78%);
+
+  --color-error-600: hsl(6 58% 44%);
+
+  --radius-card: 1rem;
+  --shadow-paper: 0 16px 40px hsl(28 20% 20% / 0.08);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 4.5rem;
+    overflow-x: clip;
+  }
+
+  body {
+    background: var(--color-paper-50);
+    color: var(--color-ink-700);
+    font-family: var(--font-sans);
+    overflow-wrap: break-word;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    color: var(--color-ink-900);
+    text-wrap: balance;
+  }
+
+  h1,
+  h2 {
+    font-weight: 600;
+  }
+
+  h3 {
+    font-weight: 500;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-cyan-400);
+    outline-offset: 3px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+}
+
+@layer components {
+  .wrap {
+    width: 100%;
+    max-width: 80rem;
+    margin-inline: auto;
+    padding-inline: 1rem;
+  }
+
+  .section {
+    padding-block: 5rem;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 2.75rem;
+    border-radius: 9999px;
+    padding: 0.7rem 1.25rem;
+    font-weight: 600;
+    line-height: 1.2;
+    transition: transform 0.2s, background-color 0.2s, border-color 0.2s, color 0.2s;
+  }
+
+  .btn:active {
+    transform: scale(0.98);
+  }
+
+  .btn-primary {
+    background: var(--color-cyan-400);
+    color: var(--color-navy-950);
+  }
+
+  .btn-primary:hover {
+    background: var(--color-cyan-300);
+  }
+
+  .btn-primary:focus-visible {
+    outline-color: var(--color-navy-950);
+  }
+
+  .btn-secondary {
+    background: var(--color-navy-800);
+    color: var(--color-mist-50);
+    border: 1px solid var(--color-navy-700);
+  }
+
+  .btn-secondary:hover {
+    background: var(--color-navy-700);
+  }
+
+  .btn-navy {
+    background: var(--color-navy-900);
+    color: var(--color-mist-50);
+  }
+
+  .btn-navy:hover {
+    background: var(--color-navy-800);
+  }
+
+  .field {
+    width: 100%;
+    min-height: 2.75rem;
+    border-radius: var(--radius-card);
+    border: 1px solid var(--color-paper-200);
+    background: var(--color-paper-50);
+    padding: 0.7rem 1rem;
+    color: var(--color-ink-900);
+  }
+
+  .field:focus-visible {
+    outline: 2px solid var(--color-cyan-400);
+    outline-offset: 2px;
+  }
+
+  .choice {
+    display: flex;
+    min-height: 2.75rem;
+    cursor: pointer;
+    align-items: center;
+    gap: 0.75rem;
+    border-radius: var(--radius-card);
+    border: 1px solid var(--color-paper-200);
+    background: var(--color-paper-50);
+    padding-inline: 1rem;
+    color: var(--color-ink-900);
+    transition: border-color 0.2s, background-color 0.2s;
+  }
+
+  .choice:has(input:checked) {
+    border-color: var(--color-azure-600);
+  }
+
+  .choice input {
+    accent-color: var(--color-cyan-700);
+    width: 1.05rem;
+    height: 1.05rem;
+  }
+
+  .field-error {
+    color: var(--color-error-600);
+    font-size: 0.875rem;
+  }
+
+  .glass {
+    background: hsl(222 42% 14% / 0.72);
+    border: 1px solid hsl(217 32% 28% / 0.4);
+    box-shadow:
+      inset 0 1px 0 hsl(210 30% 95% / 0.16),
+      0 18px 40px hsl(224 45% 5% / 0.45);
+    backdrop-filter: blur(16px);
+  }
+
+  .card-hover {
+    transition: transform 0.2s, background-color 0.2s, box-shadow 0.2s, border-color 0.2s;
+  }
+
+  .card-hover:hover {
+    box-shadow: 0 20px 44px hsl(28 20% 20% / 0.12);
+  }
+
+  #site-header {
+    color: var(--color-mist-200);
+    transition: background-color 0.2s, box-shadow 0.2s, color 0.2s;
+  }
+
+  #site-header.is-solid {
+    background: var(--color-paper-50);
+    color: var(--color-ink-700);
+    box-shadow: 0 10px 30px hsl(28 20% 20% / 0.08);
+  }
+
+  #site-header.is-open {
+    background: var(--color-navy-950);
+    color: var(--color-mist-50);
+    box-shadow: none;
+  }
+
+  #site-header .nav-link:hover {
+    color: var(--color-mist-50);
+  }
+
+  #site-header.is-solid .nav-link:hover {
+    color: var(--color-azure-600);
+  }
+
+  #site-header.is-open .nav-link:hover {
+    color: var(--color-cyan-300);
+  }
+
+  .logo-dark {
+    display: none;
+  }
+
+  #site-header.is-solid .logo-light {
+    display: none;
+  }
+
+  #site-header.is-solid .logo-dark {
+    display: block;
+  }
+
+  #site-header.is-open .logo-light {
+    display: block;
+  }
+
+  #site-header.is-open .logo-dark {
+    display: none;
+  }
+
+  body:has(#site-header.is-open) #wa-float {
+    display: none;
+  }
+
+  .js [data-reveal] {
+    opacity: 0;
+    transform: translateY(1.25rem);
+    transition:
+      opacity 560ms cubic-bezier(0.16, 1, 0.3, 1),
+      transform 560ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .js [data-reveal][data-stagger="1"] {
+    transition-delay: 60ms;
+  }
+
+  .js [data-reveal][data-stagger="2"] {
+    transition-delay: 120ms;
+  }
+
+  .js [data-reveal].is-visible {
+    opacity: 1;
+    transform: none;
+  }
+
+  @media (min-width: 1024px) {
+    .wrap {
+      padding-inline: 2rem;
+    }
+
+    .section {
+      padding-block: 8rem;
+    }
+  }
+
+  @media (min-width: 768px) and (max-width: 1023px) {
+    .section {
+      padding-block: 7rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .js [data-reveal] {
+      opacity: 1;
+      transform: none;
+      transition: none;
+    }
+
+    .btn:active,
+    #site-header {
+      transform: none;
+      transition: none;
+    }
+  }
+
+  @media (prefers-reduced-transparency: reduce) {
+    .glass {
+      background: var(--color-navy-900);
+      backdrop-filter: none;
+    }
+  }
+}

@@ -1,0 +1,40 @@
+---
+import Icon from "../Icon.astro";
+import { SERVICE_GROUPS } from "../../data/services";
+
+const spans = ["md:col-span-5", "md:col-span-3", "md:col-span-4"];
+---
+
+<section id="servicios" class="section bg-paper-100">
+  <div class="wrap">
+    <div data-reveal>
+      <h2 class="text-3xl md:text-4xl">Servicios</h2>
+      <p class="mt-4 max-w-[65ch] text-base leading-relaxed md:text-lg">
+        Lo que hacemos, según el momento de tu negocio.
+      </p>
+    </div>
+    <div class="mt-10 grid gap-4 md:grid-cols-12">
+      {
+        SERVICE_GROUPS.map((group, index) => (
+          <article
+            class:list={[
+              "card-hover rounded-card border border-paper-200 bg-paper-50 p-6 shadow-paper md:p-8",
+              spans[index],
+            ]}
+            data-reveal
+            data-stagger={String(index)}
+          >
+            <Icon name={group.icon} class="h-6 w-6 text-azure-600" />
+            <h3 class="mt-4 text-xl md:text-2xl">{group.title}</h3>
+            <p class="mt-2 text-sm leading-relaxed">{group.blurb}</p>
+            <ul class="mt-6 space-y-3 text-base font-medium text-ink-900">
+              {group.items.map((item) => (
+                <li>{item}</li>
+              ))}
+            </ul>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>

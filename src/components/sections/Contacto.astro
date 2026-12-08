@@ -1,0 +1,210 @@
+---
+import Icon from "../Icon.astro";
+import { ACTIVIDADES, CONTACT, MEDIOS, MODALIDADES, SITUACIONES } from "../../data/site";
+import { NECESIDADES } from "../../data/services";
+import { channelHref } from "../../lib/consulta";
+
+const whatsapp = channelHref("WhatsApp", CONTACT.whatsappHello, CONTACT);
+---
+
+<section id="contacto" class="section">
+  <div class="wrap">
+    <div data-reveal>
+      <h2 class="text-3xl md:text-4xl">Contacto</h2>
+      <p class="mt-4 max-w-[65ch] text-base leading-relaxed md:text-lg">
+        Contanos qué necesitás. Te respondemos por WhatsApp o email y coordinamos la reunión: en Córdoba o por videollamada.
+      </p>
+    </div>
+
+    <div class="mt-10 grid items-start gap-6 md:grid-cols-12">
+      <form id="consulta" class="rounded-card bg-paper-100 p-6 shadow-paper md:col-span-7 md:p-8" action="#contacto" novalidate data-reveal>
+        <fieldset class="space-y-4">
+          <legend class="font-display text-xl text-ink-900">Sobre vos</legend>
+          <div class="mt-4">
+            <label class="text-sm font-medium text-ink-900" for="nombre">Nombre</label>
+            <input class="field mt-2" id="nombre" name="nombre" data-field="nombre" autocomplete="name" required aria-describedby="nombre-error" />
+            <p id="nombre-error" class="field-error mt-1" data-error="nombre" hidden></p>
+          </div>
+          <fieldset data-field="medio" aria-describedby="medio-error">
+            <legend class="text-sm font-medium text-ink-900">Medio de contacto</legend>
+            <p class="mt-1 text-sm">Te respondemos por acá. No hace falta cargar el número ni el mail.</p>
+            <div class="mt-2 grid gap-2 sm:grid-cols-2">
+              {
+                MEDIOS.map((medio) => (
+                  <label class="choice">
+                    <input type="radio" name="medio" value={medio} required />
+                    <span>{medio}</span>
+                  </label>
+                ))
+              }
+            </div>
+            <p id="medio-error" class="field-error mt-1" data-error="medio" hidden></p>
+          </fieldset>
+        </fieldset>
+
+        <fieldset class="mt-8 space-y-4">
+          <legend class="font-display text-xl text-ink-900">Tu situación</legend>
+          <div class="mt-4">
+            <label class="text-sm font-medium text-ink-900" for="necesidad">¿Qué necesitás?</label>
+            <select class="field mt-2" id="necesidad" name="necesidad" data-field="necesidad" required aria-describedby="necesidad-error">
+              <option value="" selected disabled>Elegí una opción</option>
+              {NECESIDADES.map((item) => <option value={item}>{item}</option>)}
+            </select>
+            <p id="necesidad-error" class="field-error mt-1" data-error="necesidad" hidden></p>
+          </div>
+          <fieldset data-field="situacion" aria-describedby="situacion-error">
+            <legend class="text-sm font-medium text-ink-900">¿Ya tenés actividad?</legend>
+            <div class="mt-2 grid gap-2 sm:grid-cols-2">
+              {
+                SITUACIONES.map((item) => (
+                  <label class="choice">
+                    <input type="radio" name="situacion" value={item} required />
+                    <span>{item}</span>
+                  </label>
+                ))
+              }
+            </div>
+            <p id="situacion-error" class="field-error mt-1" data-error="situacion" hidden></p>
+          </fieldset>
+          <div>
+            <label class="text-sm font-medium text-ink-900" for="actividad">Tipo de actividad</label>
+            <select class="field mt-2" id="actividad" name="actividad" data-field="actividad" required aria-describedby="actividad-error">
+              <option value="" selected disabled>Elegí una opción</option>
+              {ACTIVIDADES.map((item) => <option value={item}>{item}</option>)}
+            </select>
+            <p id="actividad-error" class="field-error mt-1" data-error="actividad" hidden></p>
+          </div>
+        </fieldset>
+
+        <fieldset class="mt-8 space-y-4">
+          <legend class="font-display text-xl text-ink-900">Cómo preferís reunirte</legend>
+          <fieldset class="mt-4" data-field="modalidad" aria-describedby="modalidad-error">
+            <legend class="sr-only">Modalidad</legend>
+            <div class="grid gap-2 sm:grid-cols-2">
+              {
+                MODALIDADES.map((item) => (
+                  <label class="choice">
+                    <input type="radio" name="modalidad" value={item} required />
+                    <span>{item}</span>
+                  </label>
+                ))
+              }
+            </div>
+            <p id="modalidad-error" class="field-error mt-1" data-error="modalidad" hidden></p>
+          </fieldset>
+          <div>
+            <label class="text-sm font-medium text-ink-900" for="mensaje">Mensaje (opcional)</label>
+            <textarea class="field mt-2 min-h-28" id="mensaje" name="mensaje" data-field="mensaje" rows="4" aria-describedby="mensaje-error"></textarea>
+            <p id="mensaje-error" class="field-error mt-1" data-error="mensaje" hidden></p>
+          </div>
+        </fieldset>
+
+        <div id="form-status" role="status" hidden class="mt-6 flex items-start gap-3">
+          <Icon name="seal" class="mt-0.5 h-5 w-5 shrink-0 text-azure-600" />
+          <div>
+            <p id="form-status-text" class="font-medium text-ink-900"></p>
+            <a id="form-fallback" class="mt-1 inline-block text-sm font-semibold text-azure-600 underline underline-offset-4" target="_blank" rel="noopener">
+              Si no se abrió, tocá acá.
+            </a>
+          </div>
+        </div>
+
+        <button class="btn btn-primary mt-6" type="submit">Enviar mi consulta</button>
+        <noscript>
+          <p class="mt-4 text-sm">Para armar la consulta hace falta JavaScript. También podés escribir por WhatsApp.</p>
+        </noscript>
+      </form>
+
+      <aside class="rounded-card border border-paper-200 p-6 md:col-span-5" data-reveal data-stagger="1">
+        <h3 class="text-xl md:text-2xl">WhatsApp</h3>
+        <p class="mt-2 text-sm leading-relaxed">Si preferís escribir ahora, sin el formulario.</p>
+        <a class="btn btn-navy mt-4 w-full" href={whatsapp}>
+          <Icon name="chat" class="h-5 w-5 text-cyan-400" />
+          Abrir WhatsApp
+        </a>
+        <address class="mt-6 space-y-2 text-sm not-italic leading-relaxed">
+          <p>{CONTACT.address}</p>
+          <p>{CONTACT.hours}</p>
+          <p><a class="font-semibold text-azure-600 underline underline-offset-4" href={CONTACT.phoneHref}>{CONTACT.phoneDisplay}</a></p>
+          <p><a class="font-semibold text-azure-600 underline underline-offset-4" href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a></p>
+        </address>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { ACTIVIDADES, CONTACT, MEDIOS, MODALIDADES, SITUACIONES } from "../../data/site";
+  import { NECESIDADES } from "../../data/services";
+  import { channelHref, formatConsulta, validateConsulta, type ConsultaInput } from "../../lib/consulta";
+
+  const form = document.querySelector<HTMLFormElement>("#consulta");
+  const status = document.getElementById("form-status");
+  const statusText = document.getElementById("form-status-text");
+  const fallback = document.getElementById("form-fallback");
+  const options = {
+    medios: MEDIOS,
+    necesidades: NECESIDADES,
+    situaciones: SITUACIONES,
+    actividades: ACTIVIDADES,
+    modalidades: MODALIDADES,
+  };
+  const names = ["nombre", "medio", "necesidad", "situacion", "actividad", "modalidad", "mensaje"] as const;
+
+  function read(current: HTMLFormElement): ConsultaInput {
+    const data = new FormData(current);
+    const value = (key: string) => String(data.get(key) ?? "");
+    return {
+      nombre: value("nombre"),
+      medio: value("medio"),
+      necesidad: value("necesidad"),
+      situacion: value("situacion"),
+      actividad: value("actividad"),
+      modalidad: value("modalidad"),
+      mensaje: value("mensaje"),
+    };
+  }
+
+  function showErrors(current: HTMLFormElement, errors: Partial<Record<(typeof names)[number], string>>) {
+    for (const name of names) {
+      const message = errors[name] ?? "";
+      const errorEl = current.querySelector<HTMLElement>(`[data-error="${name}"]`);
+      const field = current.querySelector<HTMLElement>(`[data-field="${name}"]`);
+      if (errorEl) {
+        errorEl.textContent = message;
+        errorEl.hidden = message === "";
+      }
+      if (!field) continue;
+      if (message) field.setAttribute("aria-invalid", "true");
+      else field.removeAttribute("aria-invalid");
+    }
+  }
+
+  if (form && status && statusText && fallback instanceof HTMLAnchorElement) {
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const input = read(form);
+      const errors = validateConsulta(input, options);
+      showErrors(form, errors);
+      if (Object.keys(errors).length > 0) {
+        status.hidden = true;
+        const invalid = form.querySelector<HTMLElement>("[aria-invalid='true']");
+        const focusable = invalid?.matches("input, select, textarea")
+          ? invalid
+          : invalid?.querySelector<HTMLElement>("input, select, textarea");
+        focusable?.focus();
+        return;
+      }
+      const text = formatConsulta(input);
+      const href = channelHref(input.medio, text, CONTACT);
+      statusText.textContent =
+        input.medio === "WhatsApp"
+          ? "Listo. Abrimos WhatsApp con tu consulta."
+          : "Listo. Abrimos tu correo con la consulta.";
+      fallback.href = href;
+      status.hidden = false;
+      if (input.medio === "WhatsApp") window.open(href, "_blank", "noopener");
+      else window.location.href = href;
+    });
+  }
+</script>

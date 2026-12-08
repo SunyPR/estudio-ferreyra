@@ -1,0 +1,36 @@
+---
+import { CONTACT, NAV, PARTNERS, SITE } from "../data/site";
+---
+
+<footer class="bg-navy-950 pb-24 text-mist-200">
+  <div class="wrap py-16 lg:py-20">
+    <div class="grid gap-10 md:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)_minmax(0,1fr)]">
+      <div>
+        <p class="font-display text-2xl font-semibold text-mist-50">{SITE.name}</p>
+        <p class="mt-3 max-w-[36ch] leading-relaxed">{SITE.positioning}</p>
+      </div>
+      <nav aria-label="Secciones en el pie" class="flex flex-col gap-2">
+        {
+          NAV.map((link) => (
+            <a href={link.href} class="w-fit font-semibold hover:text-mist-50">
+              {link.label}
+            </a>
+          ))
+        }
+      </nav>
+      <address class="space-y-2 not-italic">
+        <p>{CONTACT.address}</p>
+        <p>{CONTACT.hours}</p>
+        <p>
+          <a class="hover:text-mist-50" href={CONTACT.phoneHref}>{CONTACT.phoneDisplay}</a>
+        </p>
+        <p>
+          <a class="hover:text-mist-50" href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a>
+        </p>
+      </address>
+    </div>
+    <p class="mt-12 border-t border-navy-800 pt-6 text-sm">
+      {PARTNERS.marina.name}, Mat. {PARTNERS.marina.matricula} · {PARTNERS.diego.name}, Mat. {PARTNERS.diego.matricula}
+    </p>
+  </div>
+</footer>

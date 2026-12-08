@@ -1,0 +1,54 @@
+---
+import Icon from "./Icon.astro";
+import { NAV } from "../data/site";
+---
+
+<header id="site-header" class="fixed inset-x-0 top-0 z-50">
+  <div class="wrap flex h-[4.5rem] items-center justify-between gap-4">
+    <a href="#inicio" aria-label="Estudio Ferreyra" class="shrink-0">
+      <img class="logo-light h-8 w-auto" src="/images/logo-claro.svg" alt="" width="236" height="40" />
+      <img class="logo-dark h-8 w-auto" src="/images/logo-oscuro.svg" alt="" width="236" height="40" />
+    </a>
+
+    <nav class="hidden items-center gap-4 xl:gap-6 lg:flex" aria-label="Secciones">
+      {
+        NAV.map((link) => (
+          <a href={link.href} class="nav-link whitespace-nowrap text-sm font-semibold">
+            {link.label}
+          </a>
+        ))
+      }
+    </nav>
+
+    <a href="#contacto" class="btn btn-primary hidden shrink-0 px-4 text-sm lg:inline-flex">Pedir consulta</a>
+
+    <button
+      id="menu-toggle"
+      type="button"
+      class="inline-flex h-11 w-11 items-center justify-center rounded-full lg:hidden"
+      aria-expanded="false"
+      aria-controls="mobile-menu"
+      aria-label="Abrir menú"
+    >
+      <span id="icon-menu"><Icon name="menu" class="h-6 w-6" /></span>
+      <span id="icon-close" class="hidden"><Icon name="close" class="h-6 w-6" /></span>
+    </button>
+  </div>
+
+  <div
+    id="mobile-menu"
+    role="dialog"
+    aria-modal="true"
+    aria-label="Secciones"
+    hidden
+    class="fixed inset-x-0 bottom-0 top-[4.5rem] z-40 flex flex-col justify-center gap-2 bg-navy-950 px-6 lg:hidden"
+  >
+    {
+      NAV.map((link) => (
+        <a href={link.href} class="nav-link font-display py-2 text-3xl font-medium text-mist-50">
+          {link.label}
+        </a>
+      ))
+    }
+  </div>
+</header>

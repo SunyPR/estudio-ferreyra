@@ -1,0 +1,140 @@
+---
+import "../styles/global.css";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import Icon from "../components/Icon.astro";
+import { CONTACT, SITE } from "../data/site";
+import { channelHref } from "../lib/consulta";
+
+const whatsapp = channelHref("WhatsApp", CONTACT.whatsappHello, CONTACT);
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>{SITE.title}</title>
+    <meta name="description" content={SITE.description} />
+    <meta property="og:title" content={SITE.title} />
+    <meta property="og:description" content={SITE.description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_AR" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <script is:inline>
+      document.documentElement.classList.add("js");
+    </script>
+  </head>
+  <body>
+    <a
+      href="#contenido"
+      class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[60] focus:rounded-full focus:bg-paper-50 focus:px-4 focus:py-2 focus:text-ink-900"
+    >
+      Saltar al contenido
+    </a>
+    <Header />
+    <main id="contenido">
+      <slot />
+    </main>
+    <Footer />
+    <a id="wa-float" class="fixed bottom-4 right-4 z-30 flex h-14 w-14 items-center justify-center rounded-full bg-navy-900 shadow-paper" href={whatsapp} aria-label="Escribir por WhatsApp" hidden>
+      <Icon name="chat" class="h-7 w-7 text-cyan-400" />
+    </a>
+    <script>
+      const header = document.getElementById("site-header");
+      const toggle = document.getElementById("menu-toggle");
+      const menu = document.getElementById("mobile-menu");
+      const iconMenu = document.getElementById("icon-menu");
+      const iconClose = document.getElementById("icon-close");
+      const floatBtn = document.getElementById("wa-float");
+      const sentinel = document.getElementById("hero-end");
+
+      function setOpen(open: boolean, restoreFocus = true) {
+        if (!header || !menu || !toggle) return;
+        header.classList.toggle("is-open", open);
+        menu.hidden = !open;
+        toggle.setAttribute("aria-expanded", String(open));
+        toggle.setAttribute("aria-label", open ? "Cerrar menú" : "Abrir menú");
+        iconMenu?.classList.toggle("hidden", open);
+        iconClose?.classList.toggle("hidden", !open);
+        document.body.classList.toggle("overflow-hidden", open);
+        if (open) menu.querySelector<HTMLElement>("a")?.focus();
+        else if (restoreFocus && toggle.getClientRects().length > 0) toggle.focus();
+      }
+
+      toggle?.addEventListener("click", () => {
+        setOpen(!header?.classList.contains("is-open"));
+      });
+
+      menu?.querySelectorAll("a").forEach((link) => {
+        link.addEventListener("click", () => setOpen(false, false));
+      });
+
+      document.addEventListener("keydown", (event) => {
+        if (!header?.classList.contains("is-open") || !menu || !toggle) return;
+        if (event.key === "Escape") {
+          setOpen(false);
+          return;
+        }
+        if (event.key !== "Tab") return;
+        const items = [toggle, ...menu.querySelectorAll<HTMLElement>("a")];
+        const first = items[0];
+        const last = items[items.length - 1];
+        if (!first || !last) return;
+        if (event.shiftKey && document.activeElement === first) {
+          event.preventDefault();
+          last.focus();
+        } else if (!event.shiftKey && document.activeElement === last) {
+          event.preventDefault();
+          first.focus();
+        }
+      });
+
+      window.matchMedia("(min-width: 1024px)").addEventListener("change", (event) => {
+        if (event.matches) setOpen(false);
+      });
+
+      function syncNav() {
+        if (!header || !sentinel) return;
+        const line = header.getBoundingClientRect().height;
+        const past = sentinel.getBoundingClientRect().bottom <= line + 1;
+        header.classList.toggle("is-solid", past);
+        if (floatBtn) floatBtn.hidden = !past;
+      }
+
+      if (sentinel && header && "IntersectionObserver" in window) {
+        new IntersectionObserver(syncNav, { rootMargin: "-72px 0px 0px 0px", threshold: [0, 1] }).observe(sentinel);
+        // El salto del ancla puede saltear el borde del sentinel; scrollend no corre por frame.
+        document.addEventListener("scrollend", syncNav);
+        syncNav();
+      } else {
+        header?.classList.add("is-solid");
+        if (floatBtn) floatBtn.hidden = false;
+      }
+
+      const revealItems = document.querySelectorAll<HTMLElement>("[data-reveal]");
+      const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (reduce || !("IntersectionObserver" in window)) {
+        revealItems.forEach((el) => el.classList.add("is-visible"));
+      } else {
+        const revealObserver = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (!entry.isIntersecting) return;
+              entry.target.classList.add("is-visible");
+              revealObserver.unobserve(entry.target);
+            });
+          },
+          { threshold: 0.12, rootMargin: "0px 0px -8% 0px" },
+        );
+        revealItems.forEach((el) => revealObserver.observe(el));
+      }
+    </script>
+  </body>
+</html>
